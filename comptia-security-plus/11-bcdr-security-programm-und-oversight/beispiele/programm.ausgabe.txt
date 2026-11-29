@@ -1,0 +1,36 @@
+
+## 1. Business Continuity: kritische Prozesse und Abhängigkeiten in eine Reihenfolge bringen (echte Sortierung)
+Wiederanlauf in dieser Reihenfolge: Storage -> Datenbank -> Zahlungsdienst -> Webshop
+
+## 2. Disaster Recovery: Strategien nach Kosten und Wiederanlaufzeit vergleichen (Tabelle, erfundene Werte)
+Cold Site  Wiederanlauf ca. 72 h    Kosten niedrig
+Warm Site  Wiederanlauf ca. 8 h     Kosten mittel
+Hot Site   Wiederanlauf ca. 15 min  Kosten hoch
+
+## 3. RTO und RPO: Lücke zwischen Anforderung und Sicherungsrhythmus berechnen
+Buchhaltung  RPO  4 h vs. Sicherung alle 24 h -> LÜCKE | RTO 8 h vs. Restore 6 h -> ok
+Webshop      RPO  1 h vs. Sicherung alle  1 h -> ok | RTO 2 h vs. Restore 5 h -> LÜCKE
+
+## 4. Resilienz-Metriken: MTTD, MTTR und Verfügbarkeit aus Vorfällen berechnen (echte Rechnung)
+MTTD = 15.0 Min, MTTR = 51.7 Min
+Verfügbarkeit im Monat (30 Tage): 99.641 %
+
+## 5. Programm-Kennzahlen: KPI und KRI mit Schwellen auswerten
+Offene kritische Schwachstellen        Ist 12   Ziel ≤ 10  -> Ziel verfehlt
+Awareness-Schulung abgeschlossen %     Ist 92   Ziel ≥ 90  -> ok
+Mittlere Zeit bis Patch (Tage)         Ist 9    Ziel ≤ 14  -> ok
+
+## 6. Sicherheitskultur: Meldewege testen - Meldungen und Reaktionszeit (Auswertung)
+Phishing-Mail gemeldet       nach  12 Min -> schnell
+Verlorenes Gerät gemeldet    nach  95 Min -> zu langsam: Meldeweg und Erreichbarkeit prüfen
+Tailgating beobachtet        nach 300 Min -> zu langsam: Meldeweg und Erreichbarkeit prüfen
+
+## 7. Roadmap: Maßnahmen nach Risikominderung je Aufwand ordnen (Rechnung)
+Backup-Restore-Test          Nutzen 7 Aufwand 1 -> Verhältnis 7.0
+MFA für Administratoren      Nutzen 9 Aufwand 2 -> Verhältnis 4.5
+Netzwerk neu segmentieren    Nutzen 8 Aufwand 8 -> Verhältnis 1.0
+SIEM-Ausbau                  Nutzen 6 Aufwand 7 -> Verhältnis 0.9
+
+## 8. Fehlersuche: Kennzahlen ohne Aussage und ungetestete Pläne erkennen (Prüfliste)
+Anzahl Firewall-Regeln     Ziel:False Owner:False getestet:True  -> Metrik ohne Ziel/Owner: kaum steuerbar
+DR-Plan Rechenzentrum      Ziel:True  Owner:True  getestet:False -> Plan nie geübt: Übung ansetzen

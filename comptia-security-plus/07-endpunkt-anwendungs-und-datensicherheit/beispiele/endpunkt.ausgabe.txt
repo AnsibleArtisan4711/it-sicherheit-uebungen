@@ -1,0 +1,44 @@
+
+## 1. Endpoint Security: Host-Härtung prüfen (echte Prüfung von Dateirechten und Konfigurationsdatei)
+PermitRootLogin        ist=yes  soll=no   ABWEICHUNG
+PasswordAuthentication ist=yes  soll=no   ABWEICHUNG
+X11Forwarding          ist=no   soll=no   ok
+schreibbar für alle: ./weltweit.txt
+
+## 2. Baselines und Patchstand: Sollstände vergleichen (Modell mit erfundenen Versionen)
+openssl  Ist 3.0.2    Soll 3.0.13   -> VERALTET
+sudo     Ist 1.9.15   Soll 1.9.15   -> ok
+
+## 3. Mobile Geräte und BYOD: Richtlinienprüfung (Modell)
+Tablet-A  PIN=True  verschlüsselt=True  manipuliert=False -> konform
+Handy-B   PIN=False verschlüsselt=True  manipuliert=False -> nicht konform: Zugriff auf Firmendaten sperren (ggf. Remote Wipe)
+Handy-C   PIN=True  verschlüsselt=True  manipuliert=True  -> nicht konform: Zugriff auf Firmendaten sperren (ggf. Remote Wipe)
+
+## 4. Anwendungssicherheit: Geheimnisse im Quelltext finden (echte Mustersuche)
+2:DB_PASSWORT = "***"
+3:api_token = "***"
+Befund: Zugangsdaten gehören in einen Secrets-Speicher oder in Umgebungsvariablen, nicht in den Quelltext.
+
+## 5. Datensicherheit: Maskierung, Tokenisierung und Verschlüsselung gegenüberstellen (echt)
+Maskiert   : ************1111
+Tokenisiert: tok_70d8d3278c (Zuordnung nur im Tresor)
+gpg-Datei: 117 Bytes; Klartext lesbar in der Datei: 0
+Klartext mit Personenbezug (erfunden)
+
+## 6. Backup und Wiederherstellung: Sicherung mit tar, Prüfsumme und Restore-Test (echt)
+backup.tgz: OK
+im Archiv: quelle/
+im Archiv: quelle/a.txt
+im Archiv: quelle/b.txt
+Restore-Test bestanden: 2 Dateien wiederhergestellt
+Ransomware-Schutz: Offline- oder unveränderliche Kopie, sonst wird die Sicherung mit verschlüsselt.
+
+## 7. E-Mail- und Webschutz: SPF und DMARC aus Textdaten auswerten (echte Auswertung erfundener DNS-Einträge)
+SPF-Richtlinie am Ende: -all -> hartes Verwerfen
+DMARC-Richtlinie p=none -> nur beobachten (kein Schutz)
+
+## 8. Fehlersuche: DLP-Alarm und Backup-Fehler eingrenzen (Regelmodell)
+Rechnung 4111 1111 1111 1111     -> DLP-Treffer: Kartennummer
+Bestellnummer 1234 5678          -> kein Treffer
+Backup läuft, aber Restore nie getestet    -> Risiko: unbekannt, ob wiederherstellbar
+Backup auf demselben Laufwerk              -> Risiko: Ausfall des Laufwerks verliert beides

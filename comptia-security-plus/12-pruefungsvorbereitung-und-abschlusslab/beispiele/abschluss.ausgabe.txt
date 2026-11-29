@@ -1,0 +1,45 @@
+
+## 1. Domänenübersicht: Themen den fünf Bereichen zuordnen (eigene Zuordnung ohne Gewichte)
+Allgemeine Konzepte              CIA, AAA, Controls, Zero Trust, Krypto
+Bedrohungen und Gegenmaßnahmen   Malware, Angriffe, Schwachstellen
+Architektur                      Segmentierung, Cloud, Resilienz
+Betrieb und Reaktion             SIEM, IR, Forensik
+Governance und Programm          Risiko, Compliance, Awareness, BCDR
+
+## 2. Zeitbudget für praktische Aufgaben: Reihenfolge und Zeit je Aufgabe planen (Rechnung)
+Gesamtzeit 90 Min; Reserve 10 Min; verbleibend für Aufgaben und Fragen: 80 Min
+Faustregel (Eigenvorschlag): Praxisaufgaben ans Ende, übrige Fragen zuerst; etwa 0.9 Min je Frage bei 60 Fragen (Annahme)
+
+## 3. Ports und Protokolle: Wiederholungstabelle aus einer Datei lesen und abfragen (echt)
+22   SSH     verschlüsselt
+23   Telnet  unverschlüsselt (Alternative prüfen)
+25   SMTP    unverschlüsselt (Alternative prüfen)
+443  HTTPS   verschlüsselt
+636  LDAPS   verschlüsselt
+
+## 4. Krypto-Wiederholung: Signatur, Hash und Verschlüsselung in einem Ablauf (echt mit openssl)
+Verified OK
+verschlüsselt: 32 Bytes
+
+## 5. Abschluss-Lab, Teil 1: Phishing-Mail melden und bewerten, danach Konto-Anmeldungen auswerten
+Phishing/BEC-Merkmale: ['Dringlichkeit', 'Geldforderung', 'externe Absenderdomäne']
+Fehlversuche vor Erfolg: 3 -> Konto cem als kompromittiert behandeln
+
+## 6. Abschluss-Lab, Teil 2: Eindämmung, Beweissicherung, Wiederherstellung und Lehren (Checkliste mit echter Hash-Prüfung)
+srv.img: OK
+1. Konto cem sperren und Sitzungen beenden
+2. Quelle 203.0.113.7 an der Firewall blocken (nach Freigabe)
+3. Beweise sichern (Hash, Beweiskette)
+4. Passwörter rotieren, MFA erzwingen
+5. Wiederherstellung prüfen und Monitoring verschärfen
+6. Lessons Learned: Meldung der Mail, Schulung, SIEM-Regel für Fehlversuch+Erfolg
+
+## 7. Strategie: Fragen nach Schlüsselwörtern lesen (Modell mit eigenen Beispielsätzen, keine Prüfungsfragen)
+Welche Maßnahme ist AM BESTEN geeignet ...       -> kleinste Lösung, die das Ziel erreicht
+Was sollte ZUERST geschehen ...                  -> Reihenfolge des Lebenszyklus beachten
+... NICHT geeignet                               -> Verneinung markieren
+
+## 8. Berufsbild: Rollen und Lernpfade (Zuordnung, ohne Gewähr)
+SOC-Analyst                SIEM, Triage, IR-Grundlagen
+Security-Administrator     Härtung, IAM, Patchen
+Cybersecurity-Spezialist   Architektur, Risiko, Programm

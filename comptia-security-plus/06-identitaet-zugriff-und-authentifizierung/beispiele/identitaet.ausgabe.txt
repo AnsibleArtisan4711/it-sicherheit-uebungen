@@ -1,0 +1,37 @@
+
+## 1. IAM-Grundlagen: Rollen, Gruppen und Richtlinien - effektive Rechte berechnen (Modell)
+anna  Gruppen ['dev']          effektive Rechte: ['repo:lesen', 'repo:schreiben']
+ben   Gruppen ['dev', 'support'] effektive Rechte: ['repo:lesen', 'repo:schreiben', 'ticket:lesen', 'ticket:schreiben']
+
+## 2. Authentifizierungsfaktoren: TOTP (RFC 6238) selbst berechnen (echt mit hmac/hashlib, fester Zeitpunkt)
+Prüfwert RFC 6238 (Zeit 59): 94287082 (laut RFC-Testwert 94287082)
+Code im Zeitfenster 1: 864010 | im nächsten Fenster: 718332
+
+## 3. SSO und Föderation: signierte Token prüfen (JWT-Aufbau mit HS256, echt mit hmac)
+Token (gekürzt): eyJhbGciOiAiSFMyNTYiLCAidHlwIj...
+Prüfung zur Zeit 1500: Signatur ok, gültig
+Prüfung zur Zeit 2500: Signatur ok, abgelaufen
+falscher Schlüssel: Signatur UNGÜLTIG, gültig
+
+## 4. PAM: Administrator-Zugriff befristet vergeben und protokollieren (Modell)
+anna  Datenbank-Admin    60 Min bis 10:00 -> genehmigt (JIT)
+ben   Domain-Admin      480 Min bis 17:00 -> abgelehnt: länger als 120 Min, Grund nötig
+
+## 5. Konto-Lebenszyklus: Joiner, Mover, Leaver gegen den Bestand abgleichen (erfundene Listen)
+anna Konto: Entwicklung  HR: Entwicklung  -> ok
+ben  Konto: Entwicklung  HR: Vertrieb     -> MOVER: Rechte anpassen
+cem  Konto: Vertrieb     HR: -            -> LEAVER: Konto sperren
+
+## 6. Access Reviews: verwaiste und geteilte Konten finden (Auswertung einer Kontoliste)
+anna            personal     1 Tage -> ok
+ben             personal   688 Tage -> verwaist (>90 Tage): prüfen/sperren
+service-backup  dienst       0 Tage -> ok
+shared-admin    gemeinsam    2 Tage -> gemeinsames Konto: Nachvollziehbarkeit fehlt
+
+## 7. Verzeichnisdienste: LDAP-Filter und Kerberos-Ablauf (Modell mit erfundenen Einträgen)
+Filter (&(ou=dev)(aktiv=TRUE)) -> ['anna']
+Kerberos: 1. Anmeldung am KDC -> TGT; 2. TGT beim KDC gegen Diensttickets tauschen; 3. Dienst prüft Ticket (Passwort geht nicht über das Netz).
+
+## 8. Fehlersuche: AccessDenied - Prüfreihenfolge als Programm (Gruppe, Richtlinie, MFA, Token)
+{'aktiv': True, 'gruppe': False, 'mfa': True, 'token': True} -> Ursache: Gruppe vorhanden nicht erfüllt
+{'aktiv': True, 'gruppe': True, 'mfa': True, 'token': False} -> Ursache: Token gültig nicht erfüllt

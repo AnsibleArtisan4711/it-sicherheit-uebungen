@@ -1,0 +1,53 @@
+
+## 1. CIA: Vertraulichkeit (Dateirechte), Integrität (Hash) und Verfügbarkeit (Kopie) an einer Testdatei
+Rechte: -rw------- root (nur der Besitzer darf lesen und schreiben)
+0cc9f606887d454825269672d6f923d57daebf8c3c0fb8c52ac617fbc4f21548  gehalt.txt
+Integritätsprüfung: gehalt.txt: FAILED
+Integritätsprüfung: sha256sum: WARNING: 1 computed checksum did NOT match
+Kopie identisch (Verfügbarkeit: Wiederherstellung möglich)
+
+## 2. AAA und Nichtabstreitbarkeit: Passwortprüfung (PBKDF2), Rollentabelle, Zugriffsprotokoll und Signatur mit openssl
+anna  Authentifizierung=True  Aktion=schreiben  Autorisierung=True
+anna  Authentifizierung=False Aktion=lesen      Autorisierung=False
+ben   Authentifizierung=False Aktion=lesen      Autorisierung=False
+Verified OK
+Verification failure
+Signaturprüfung nach Änderung: fehlgeschlagen (Rückgabecode 1)
+
+## 3. Security Controls: Kontrolltyp und Wirkung zuordnen (Modell mit erfundenen Beispielen)
+Control                Kategorie    Funktion
+Sicherheitsrichtlinie  administrativ directive
+Firewall-Regel         technisch    preventive
+Log-Auswertung         technisch    detective
+Türschloss             physisch     preventive
+Kamera                 physisch     detective
+Backup-Restore         technisch    corrective
+Ersatz-Rechenzentrum   physisch     compensating
+
+## 4. Zero Trust: Entscheidung je Anfrage aus Identität, Gerätezustand und Ressource (Modell)
+{'mfa': True, 'gesund': True, 'ressource': 'wiki', 'rolle': 'dev'} -> erlauben
+{'mfa': True, 'gesund': False, 'ressource': 'wiki', 'rolle': 'dev'} -> eingeschränkt (Gerät nicht konform)
+{'mfa': True, 'gesund': True, 'ressource': 'finanz', 'rolle': 'dev'} -> verweigern (Least Privilege)
+{'mfa': False, 'gesund': True, 'ressource': 'wiki', 'rolle': 'dev'} -> verweigern (keine MFA)
+
+## 5. Change Management: Änderungsantrag auf Vollständigkeit prüfen
+C-101 vollständig
+C-102 FEHLT: Test, Rollback, Dokumentation
+C-103 FEHLT: Risiko, Freigabe, Dokumentation
+
+## 6. Kryptografie: Hash, symmetrisch (AES-256-CBC mit PBKDF2), asymmetrisch (RSA) - echt mit openssl
+Verschlüsselt: 48 Bytes (Klartext 18); Entschlüsselt: geheime Nachricht
+Mit falschem Passwort Rückgabecode: 1 (ungleich 0 = Fehler)
+geheime Nachricht
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  -
+a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9  -
+
+## 7. Deception: Köder-Dienst auf 127.0.0.1 protokolliert Zugriffe (echter Socket)
+Köder meldete 2 Zugriffe, Eingaben: ['root', 'admin']
+Jeder Zugriff auf den Köder ist verdächtig, weil kein Benutzer ihn braucht.
+
+## 8. Fehlersuche: Szenario in Kontrolltyp, Risiko und Gegenmaßnahme übersetzen
+Laptop im Zug liegen gelassen    -> Vertraulichkeit      -> Festplattenverschlüsselung (technisch, preventive)
+Datei plötzlich verändert        -> Integrität           -> Hash-Prüfung und Dateiüberwachung (technisch, detective)
+Server fällt aus, kein Ersatz    -> Verfügbarkeit        -> Redundanz und Backup (technisch, corrective)
+Jemand streitet Freigabe ab      -> Nichtabstreitbarkeit -> digitale Signatur und Protokoll

@@ -1,0 +1,45 @@
+
+## 1. Security Monitoring: Logquellen vereinheitlichen (echte Normalisierung einer Logdatei)
+{"zeit": "2026-11-29T08:01:01", "host": "srv1", "ergebnis": "fehlgeschlagen", "benutzer": "anna", "quelle": "203.0.113.7"}
+{"zeit": "2026-11-29T08:01:03", "host": "srv1", "ergebnis": "fehlgeschlagen", "benutzer": "ben", "quelle": "203.0.113.7"}
+{"zeit": "2026-11-29T08:01:05", "host": "srv1", "ergebnis": "fehlgeschlagen", "benutzer": "cem", "quelle": "203.0.113.7"}
+{"zeit": "2026-11-29T08:01:09", "host": "srv1", "ergebnis": "erfolgreich", "benutzer": "cem", "quelle": "203.0.113.7"}
+{"zeit": "2026-11-29T08:30:00", "host": "srv2", "ergebnis": "erfolgreich", "benutzer": "anna", "quelle": "192.0.2.10"}
+
+## 2. SIEM-Korrelation: viele Fehlversuche, danach Erfolg derselben Quelle (echte Regel auf dem Log)
+ALARM: Erfolg für cem von 203.0.113.7 nach 3 Fehlversuchen (Verdacht Spraying mit Treffer)
+
+## 3. SOAR und Playbooks: wiederholbarer Ablauf als Funktion mit Genehmigungsschritt (Modell)
+Spraying mit Treffer:
+   1. Alarm anreichern (Reputation der Quelle abfragen)
+   2. Ticket anlegen
+   3. Quelle blockieren (Genehmigung durch Analyst nötig)
+   4. Konto zurücksetzen lassen
+Port-Scan intern:
+   1. Alarm anreichern (Reputation der Quelle abfragen)
+   2. Ticket anlegen
+
+## 4. Alert Triage: Priorität aus Schwere, Kritikalität und Vertrauen berechnen
+Spraying mit Treffer               Schwere 4 Kritikalität 3 Vertrauen 0.9 -> Punkte 10.8
+Virenfund Testrechner              Schwere 3 Kritikalität 1 Vertrauen 0.8 -> Punkte 2.4
+Ungewöhnliche Uhrzeit Anmeldung    Schwere 2 Kritikalität 2 Vertrauen 0.3 -> Punkte 1.2
+
+## 5. Threat Hunting: Hypothese gegen die Logdaten prüfen (echt)
+Hypothese: Ein Angreifer meldet sich nachts mit Passwort statt Schlüssel an
+Treffer: 1
+  2026-11-29T08:01:09 srv1 sshd Accepted password for cem from 203.0.113.7
+
+## 6. Telemetrie: Netzverkehr auf dem Loopback mitschneiden und Verbindungen zählen (echt mit tcpdump)
+Pakete im Mitschnitt: 6; Gesprächspartner: 6 Pakete betreffen Port 18081 auf 127.0.0.1
+
+## 7. Vulnerability Operations: Behebungsstand und Ausnahmen steuern (Modell)
+CVE-0000-1002 (erfunden)   offen      12 Tage -> ok
+CVE-0000-1003 (erfunden)   behoben     3 Tage -> ok
+CVE-0000-1004 (erfunden)   Ausnahme   90 Tage -> ok
+
+## 8. Fehlersuche: fehlende Logs und Alarmrauschen erkennen (Auswertung)
+srv1   5 Ereignisse 
+srv2   3 Ereignisse 
+srv3   0 Ereignisse -> KEINE LOGS: Quelle prüfen
+Regel A  90 Alarme -> Rauschen: Schwelle/Regel prüfen
+Regel B   4 Alarme -> ok

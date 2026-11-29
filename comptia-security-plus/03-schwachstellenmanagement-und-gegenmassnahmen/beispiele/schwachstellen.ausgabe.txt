@@ -1,0 +1,35 @@
+
+## 1. Asset-Inventar: Dienste auf 127.0.0.1 mit nmap erfassen (echter Scan, nur Loopback)
+PORT      STATE SERVICE
+18080/tcp open  unknown
+
+## 2. Scan-Arten: Befunde mit und ohne Anmeldedaten vergleichen (erfundene Ergebnisse)
+ohne Anmeldedaten: 2 Befunde: ['ssh', 'web']
+mit  Anmeldedaten: 5 Befunde: ['ssh', 'web', 'openssl', 'sudo', 'kernel']
+False Positive im Beispiel: "Server-Version sichtbar" ist nur ein Hinweis, keine Schwachstelle, wenn die Version aktuell ist.
+
+## 3. CVSS und Priorisierung: Basiswert mit Geschäftskontext kombinieren (Rechnung, erfundene Befunde)
+CVE-0000-1002 (erfunden)   CVSS 7.5 Kritikalität 3 Exploit bekannt True  -> Priorität-Wert 33.8
+CVE-0000-1003 (erfunden)   CVSS 5.3 Kritikalität 3 Exploit bekannt False -> Priorität-Wert 15.9
+CVE-0000-1001 (erfunden)   CVSS 9.8 Kritikalität 1 Exploit bekannt False -> Priorität-Wert 9.8
+
+## 4. Patch und Remediation: Maßnahme nach Möglichkeit wählen (Regelmodell)
+Webserver        -> patchen
+Altes Messgerät  -> isolieren oder ablösen
+Datenbank        -> Wartungsfenster, kompensieren bis dahin
+
+## 5. Kompensierende Kontrollen und Ausnahmen: Ausnahme mit Ablaufdatum prüfen
+Altes Messgerät  Ausnahme bis 2027-03-31 Kontrolle: VLAN-Isolation + Firewall-Regel  -> gültig
+Testserver       Ausnahme bis 2026-09-30 Kontrolle: keine                            -> ABGELAUFEN/UNZUREICHEND
+
+## 6. Secure Coding: unsichere Muster in Quelltext finden (einfache statische Analyse mit ast)
+Zeile 3: Aufruf von eval (Eingabe prüfen: Injektionsrisiko)
+Zeile 5: Aufruf von system (Eingabe prüfen: Injektionsrisiko)
+
+## 7. Threat Intelligence: Indikatoren aus einem Feed mit dem eigenen Protokoll abgleichen
+2026-11-29 08:01 anna von 203.0.113.7 -> TREFFER: Spraying-Quelle (erfunden)
+2026-11-29 08:05 ben von 192.0.2.10 -> kein Treffer
+
+## 8. Fehlersuche: Befund ohne Verantwortlichen und nicht patchbares System strukturieren
+Veraltetes TLS auf Drucker   Owner=None       -> Owner klären, isolieren, Risiko dokumentieren
+Offener Port 23 auf Switch   Owner=netz-team  -> Patch planen

@@ -1,0 +1,43 @@
+
+## 1. Prinzipien: Entwurf auf Defense in Depth, Least Privilege und Fail Secure prüfen (Prüfliste)
+Firewall vor Webserver                         -> ok (Schicht 1 von 3)
+Datenbankkonto mit Vollzugriff                 -> verstößt gegen Least Privilege
+Bei Authentifizierungsfehler Zugriff erlaubt   -> verstößt gegen Fail Secure
+
+## 2. Segmentierung: Zonen und erlaubte Pfade als Matrix, Blast Radius berechnen
+         Internet DMZ      Intern   Daten    
+Internet -        ja       -        -        
+DMZ      -        -        ja       -        
+Intern   -        -        -        ja       
+Daten    -        -        -        -        
+Bei Kompromittierung der DMZ erreichbar: ['DMZ', 'Daten', 'Intern']
+Ohne Regel DMZ->Intern: ['DMZ']
+
+## 3. Cloud: Verantwortungsteilung nach Dienstmodell (Zuordnungstabelle)
+IaaS  Kunde verantwortlich für: Betriebssystem, Anwendung, Daten, Identitäten
+PaaS  Kunde verantwortlich für: Anwendung, Daten, Identitäten
+SaaS  Kunde verantwortlich für: Daten, Identitäten, Konfiguration
+
+## 4. Virtualisierung und Container: Isolation prüfen (echte Prüfung dieses Containers)
+Benutzer im Container: root (uid 0); Betriebssystemkern: Linux (Container teilen den Kern des Hosts, VMs haben einen eigenen)
+
+## 5. Resilienz: Verfügbarkeit bei Redundanz berechnen (Rechnung)
+1 Instanz(en) mit je 99% -> 99.0000% Verfügbarkeit, Ausfall je Jahr 87.6 Stunden
+2 Instanz(en) mit je 99% -> 99.9900% Verfügbarkeit, Ausfall je Jahr 0.9 Stunden
+3 Instanz(en) mit je 99% -> 99.9999% Verfügbarkeit, Ausfall je Jahr 0.0 Stunden
+
+## 6. Sichere Protokolle: unsichere Dienste durch Alternativen ersetzen (Zuordnung)
+Telnet 23              -> SSH 22
+FTP 21                 -> SFTP 22 oder FTPS
+HTTP 80                -> HTTPS 443
+SNMPv1/v2c             -> SNMPv3
+LDAP 389 ungesichert   -> LDAPS 636 oder StartTLS
+
+## 7. Eingebettete Systeme und OT: Risiken und Gegenmaßnahmen (Zuordnung)
+lange Lebensdauer, kein Patch  -> Segmentierung, virtuelles Patchen
+Standardpasswörter             -> Passwort ändern, Inventar
+Echtzeitbetrieb                -> passives Monitoring statt aktivem Scan
+
+## 8. Fehlersuche: Single Point of Failure und offene Pfade im Entwurf finden
+Abhängigkeiten je Komponente: {'web1': 0, 'web2': 0, 'lb': 2, 'db': 1}
+SPOF-Kandidaten (alle Pfade laufen hindurch): lb, db

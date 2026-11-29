@@ -1,0 +1,41 @@
+
+## 1. IR-Lebenszyklus: Phasen und Aufgaben dem Vorfall zuordnen (Zuordnung)
+Vorbereitung       Kontaktliste, Playbooks, Logquellen
+Identifikation     Alarm prüfen, Umfang schätzen
+Eindämmung         Host isolieren, Konto sperren
+Beseitigung        Ursache entfernen, Passwörter rotieren
+Wiederherstellung  aus Sicherung, überwachen
+Nachbereitung      Zeitlinie, Lehren, Maßnahmen
+
+## 2. Klassifikation: Ereignis, Vorfall und Schwere nach Auswirkung bestimmen (Regelmodell)
+Einzelner Fehlversuch      -> Ereignis (beobachten)
+Malware auf einem Laptop   -> Vorfall, Schwere niedrig
+Datenabfluss Kundenliste   -> Vorfall, Schwere hoch
+
+## 3. Eindämmung: Zugriff auf eine Freigabe entziehen und Wirkung prüfen (echte Dateirechte)
+vorher : drwxr-xr-x (andere dürfen lesen)
+nachher: drwx------ (nur der Besitzer)
+Kurzfristig: isolieren, Konto sperren. Langfristig: Ursache beseitigen und Härtung.
+
+## 4. Beweissicherung: Hash vor dem Kopieren, Kopie prüfen, Protokoll der Beweiskette (echt)
+Original : ee9f3093bbbd81ba347a3320e62950ca56fd8629c118986d868481222603e3bd
+Kopie    : ee9f3093bbbd81ba347a3320e62950ca56fd8629c118986d868481222603e3bd
+Hashwerte gleich: Kopie unverändert
+wer=anna was=Sicherung von beweis.bin sha256=ee9f3093bbbd81ba347a3320e62950ca56fd8629c118986d868481222603e3bd
+
+## 5. Zeitlinie: Ereignisse aus mehreren Protokollen zusammenführen (echt)
+ 1. 08:01:09 Anmeldung cem von 203.0.113.7
+ 2. 08:03:00 Große Datei von srv1 nach 203.0.113.7 übertragen
+ 3. 08:14:30 Neuer Dienst installiert auf srv1
+ 4. 08:20:00 Virenscanner deaktiviert auf srv1
+
+## 6. Beseitigung: Zugangsdaten rotieren - alte Hashes verwerfen (echt mit hashlib)
+alter Hash (Anfang): 560a92cc22aa | neuer Hash (Anfang): aeed9f17694d | gleich: False
+Nach der Rotation sind erbeutete alte Zugangsdaten wertlos.
+
+## 7. Wiederherstellung: Daten zurückspielen und Prüfsumme vergleichen (echt)
+produktiv.dat: OK
+
+## 8. Fehlersuche: widersprüchliche Indikatoren ordnen - Hypothesen gegen Belege (Auswertung)
+H1 Spraying mit Treffer                Belege: 2 -> wahrscheinlicher
+H2 Mitarbeiter hat Passwort vergessen  Belege: 1 -> durch Quelle 203.0.113.7 (extern) kaum erklärbar
