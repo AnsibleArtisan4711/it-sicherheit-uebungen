@@ -19,3 +19,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 11 | `ausnahmen_pruefen.py`, `kennzahlen.py` (Stichtag fest, Daten erfunden) | L | mit eigenem Register prüfen |
 | 12 | `windows_ports.sh` (Platzhalter-Dienste), Bedeutung der Windows-Ports | L (Platzhalter); Windows – | gegen `win01` wiederholen |
 | 13 | `abschluss_runde.sh` (EPSS 0,05 und KEV „nein“ angenommen) | L | in Hyper-V wiederholen |
+
+**Nachtrag 18.12.2026:** Alle Skripte der Module 1 bis 5 und 7 bis 13 (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Nmap 7.94SVN, nginx 1.24, OpenSSH 9.6p1, Python 3.13) erneut ausgeführt. Die Ausgaben stimmten mit `beispiele/` überein; abweichend waren nur die Paketzahlen und die Versionen von `openssl` und `nginx` in Modul 7.
+
+Nicht ausgeführt: Hyper-V-VMs, Windows, Greenbone, Nessus, Planungs- und Schreibaufgaben.
