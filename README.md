@@ -15,6 +15,7 @@ Praxisübungen zur IT-Sicherheit mit Windows und Linux im isolierten Labor. Jede
 | [`passwort-und-secrets-verwaltung/`](passwort-und-secrets-verwaltung/) | Passwort- und Secrets-Verwaltung (P63): 8 Module, 90 Unterrichtseinheiten | Entwurf, Skripte im Container mit `git`, `gpg` und `age` ausgeführt; OpenBao und Vault nicht ausgeführt (Modell), Hyper-V nicht |
 | [`penetrationstest-grundlagen/`](penetrationstest-grundlagen/) | Penetrationstest-Grundlagen (P64): 8 Module, 100 Unterrichtseinheiten | Entwurf, Skripte im Container mit nmap 7.94SVN und curl nur gegen `127.0.0.1` ausgeführt; Netzscans, Metasploit, Burp Suite, Schwachstellenscanner und Hyper-V nicht |
 | [`comptia-security-plus/`](comptia-security-plus/) | CompTIA Security+ Grundlagen (A26): 12 Module, 110 Unterrichtseinheiten | Entwurf, Skripte im Container mit echten Werkzeugen auf dem Loopback (openssl, gpg, nmap, tcpdump, nft -c als Syntaxprüfung, sqlite3) und Python-Modellen; kein fremdes System gescannt, kein SIEM und kein EDR; ohne Prüfungsfragen, Prüfungsversion nicht geprüft |
+| [`incident-response/`](incident-response/) | Incident Response (A29): 12 Module, 108 Unterrichtseinheiten | Entwurf, Skripte im Container mit erfundenen Daten ausgeführt (Python, `jq`, `nft -c`, `chattr`); SIEM, EDR und SOAR mit Python nachgebildet, keine Produkte |
 
 ## Lizenz
 
