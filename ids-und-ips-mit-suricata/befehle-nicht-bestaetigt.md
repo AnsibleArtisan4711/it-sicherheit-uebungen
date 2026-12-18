@@ -13,3 +13,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `drop`, `reject`, `[wDrop]`; NFQ-Beschreibung in `ips_nfqueue.txt` | Offline: L; Inline (NFQ): nicht ausgeführt | Inline-Betrieb auf `ids01` testen |
 | 07 | `rule-files`, doppelte SIDs, `rev`; `suricata-update` und `disable.conf` in `regelquellen.txt` | L; `suricata-update`: nicht ausgeführt | mit Internetzugang ausprobieren |
 | 08 | `stats.log`, Bericht aus `eve.json`, Abschlussprojekt | L | auf `ids01` mit echtem Verkehr wiederholen |
+
+**Nachtrag 18.12.2026:** Alle Skripte der Module 1 bis 8 (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Suricata 7.0.3, `tcpdump`, `jq`, Python 3.13) erneut ausgeführt. Die Meldungen je Regel stimmten mit `beispiele/` überein; abweichend waren die Paketzahlen des Mitschnitts (im Lauf 89, 99 oder 108 statt 89) und die davon abhängigen Zahlen in `eve.json` und `stats.log`, sowie die Reihenfolge einzelner Ereignisse.
+
+Nicht ausgeführt: Hyper-V-VM, Inline-Betrieb mit NFQUEUE, `suricata-update`, Regelquellen, Wirkung von `drop` im Inline-Betrieb, Planungs- und Schreibaufgaben.
