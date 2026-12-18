@@ -13,3 +13,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `/proc/PID/cmdline`, `environ`, `umask`, `chmod`, Maskierung | L (als `root`) | als normaler Benutzer wiederholen |
 | 07 | `age-keygen`, `age -r`, `age -d` | L (age 1.1.1) | auf `sec01` wiederholen; Passphrase-Modus nicht ausgeführt |
 | 08 | Python-Modell eines Geheimnisdienstes; `beispiel_cli.txt` mit Befehlen von OpenBao/Vault | Modell: L; Befehle: nicht ausgeführt | Produkt im Labor testen; Lizenz und Version prüfen |
+
+**Nachtrag 18.12.2026:** Alle Skripte der Module 1 bis 8 (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Python 3.13 mit `cryptography` und `bcrypt`, `git`, `gpg`, `age` 1.1.1, `openssl`) erneut ausgeführt. Die Ausgaben stimmten mit `beispiele/` überein; abweichend waren die Messzeiten in Modul 2 und der öffentliche age-Schlüssel in Modul 7.
+
+Nicht ausgeführt: Hyper-V-VM, OpenBao und Vault, `age` im Passphrase-Modus, echte Scanner und Passwortmanager, Planungs- und Schreibaufgaben.
