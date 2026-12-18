@@ -27,6 +27,12 @@ Zwei VMs unter **Hyper-V** (Lehrplan): `linux01` (Debian 12 oder Ubuntu Server m
 
 Summe 82,5 Stunden.
 
+## Weitere Dateien
+
+- [werkzeuge-einrichten.md](werkzeuge-einrichten.md): Ausstattung für das Kryptografie-Labor.
+- [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md) und [lehrplan-korrekturen.md](lehrplan-korrekturen.md).
+- Seit dem 18.12.2026 hat jedes Modul „Hintergrund“ und „Schritt für Schritt“ mit der Kennzeichnung ausgeführt oder nicht ausgeführt je Aufgabe.
+
 ## Aufbau eines Moduls
 
 Ordner `NN-kurzname/` mit `README.md`, der Übung `NN.1-….md` (Lernziele, Voraussetzungen, Grundbegriffe, Aufgaben, Hinweise, Kontrollfragen, einklappbare Musterlösung, Erweiterungen, Quellen) und einem Ordner `beispiele/` mit Ausgaben der Testumgebung. Das Hilfsskript [`testlabor16.sh`](testlabor16.sh) baut `linux01` und `win11-01` ohne Hyper-V in zwei Netzwerk-Namespaces nach; es ist nicht Teil des Lehrplans.

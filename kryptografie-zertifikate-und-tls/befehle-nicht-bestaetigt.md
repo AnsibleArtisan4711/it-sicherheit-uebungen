@@ -25,3 +25,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 11 | `manage-bde -status`, Assistent „BitLocker aktivieren“, Ausgabetexte, Edition-Voraussetzungen | – | ausführen; Texte der deutschen Oberfläche eintragen |
 | 11 | Architektur (VMK/FVEK), Unterschied „Used Disk Space Only“, Rolle des TPM | – (Fachwissen) | gegen Microsoft Learn prüfen |
 | 12 | `openssl passwd`, `openssl kdf PBKDF2`, `/etc/shadow` (Aufbau), `chpasswd` | L (Ubuntu 24.04) | auf Debian 12 wiederholen (andere Hash-Kennung möglich) |
+
+**Nachtrag 18.12.2026:** Die OpenSSL-Befehle der Module 2 bis 7 und 12 (Hashwerte, Dateigrößen, Fehlermeldungen), die Fehlerbilder der Module 8 und 9 (`s_server`, `s_client`, `curl` gegen `127.0.0.1`) und die LUKS-Verwaltungsbefehle von Modul 10 (am Loop-Gerät) wurden im Cloud-Container erneut ausgeführt und stimmen mit `beispiele/` überein. Nicht erneut ausgeführt: `tshark` und die Mitschnitte, `luksOpen`/`mkfs`/`mount`, alle Windows-Teile (`certlm.msc`, `certutil`, `Import-Certificate`, `manage-bde`, `diskmgmt.msc`), Hyper-V, Browser, `scp` zwischen den VMs. Im Container ist ein Proxy gesetzt; `curl` braucht dort `--noproxy '*'`.
