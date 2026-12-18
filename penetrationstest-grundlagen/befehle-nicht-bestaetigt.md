@@ -13,3 +13,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `curl` mit Marker, Pfadliste, Statuscodes | L (eigene Beispielanwendung) | auf `ziel01` wiederholen |
 | 07 | `curl -d` gegen `/login` mit und ohne Sperre | L (eigene Beispielanwendung) | auf `ziel01` wiederholen |
 | 08 | Befundliste, Risikoformel, Berichtsgerüst mit `awk` | L | auf `pt01` wiederholen |
+
+**Nachtrag 18.12.2026:** Alle acht Skripte wurden im Cloud-Container (Ubuntu 24.04) erneut ausgeführt; die Ausgaben entsprachen `beispiele/` bis auf die Reihenfolge zweier nmap-Zeilen in Modul 5. Es wurde nur `127.0.0.1` angefasst. Nicht ausgeführt: Scans über ein Netz, Hyper-V-Labor, Metasploit, Burp Suite, Schwachstellenscanner, Planungs- und Schreibaufgaben. Es wurde keine externe Quelle gelesen; die Rechtslage ist nicht geprüft.
