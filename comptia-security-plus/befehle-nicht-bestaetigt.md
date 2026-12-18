@@ -13,3 +13,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 07 | `gpg` (symmetrische Verschlüsselung), `tar` | **echt** ausgeführt auf Testdateien | mit eigenen Schlüsseln wiederholen |
 | 08 | `tcpdump` auf dem Loopback | **echt** ausgeführt; Mitschnitt eines lokalen HTTP-Aufrufs | in eigenen Netzen mit Erlaubnis |
 | alle | SIEM-, EDR-, SOAR-, Cloud- und Verzeichnisprodukte; Hardware-Firewalls; Funknetze | **nicht installiert, nicht ausgeführt**; nur Konzeptmodelle | im eigenen Labor üben |
+
+**Nachtrag 18.12.2026:** die Skripte liefen im Cloud-Container nur gegen den Loopback (`127.0.0.1`) und mit erfundenen Daten; die Ausgabe entsprach `beispiele/` bis auf Werte, die sich je Lauf ändern (Schlüssel, Zeiten, Ports) Nicht ausgeführt: Scans oder Tests gegen fremde Systeme (es wurde nichts gescannt außer `127.0.0.1`), Normen und Prüfungsinhalte (Fachwissen, nicht bestätigt; die aktuelle Prüfungsversion wurde nicht geprüft), Schreib- und Planungsaufgaben. Es wurde keine externe Quelle gelesen; keine Prüfungsfragen. Es wurde keine externe Quelle gelesen.
