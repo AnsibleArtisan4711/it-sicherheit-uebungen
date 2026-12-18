@@ -28,3 +28,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 11 | `Disconnect-VMNetworkAdapter` und Ablauf der Tabletop-Übung | – | prüfen |
 | 12 | Nmap gegen den Windows-Server (hier nftables-Nachbildung), `Compare-Object`, `Set-NetFirewallRule` | L (nur Nachbildung) | gegen echten Windows-Server wiederholen |
 | 12 | Standard-Verhalten der Windows-Firewall bei Ping | – | prüfen |
+
+**Nachtrag 18.12.2026:** Die vier Python-Hilfsskripte, die OpenSSL-Versuche (Modul 3), die POSIX-Rechte mit dem `diff`-Befund (Modul 4) und der TLS-Versuch (Modul 7) wurden im Cloud-Container erneut ausgeführt und stimmen mit `beispiele/` überein. Nicht erneut ausgeführt: UFW, SSH-Server, Nmap, `tcpdump`. Nie ausgeführt: alle Windows-Befehle, Hyper-V, Wireshark. Die Fachaussagen zu Schutzzielen, ISMS, DSGVO, BSI und Incident Response sind weiter nicht gegen Quellen geprüft.

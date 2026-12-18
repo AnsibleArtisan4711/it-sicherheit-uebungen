@@ -27,6 +27,12 @@ Drei VMs unter **Hyper-V** (Lehrplan): `VM-WIN-SRV` (Windows Server 2022 Eval, `
 
 Summe 87 Stunden.
 
+## Weitere Dateien
+
+- [werkzeuge-einrichten.md](werkzeuge-einrichten.md): Ausstattung für das Sicherheitslabor.
+- [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md) und [lehrplan-korrekturen.md](lehrplan-korrekturen.md).
+- Seit dem 18.12.2026 hat jedes Modul „Hintergrund“ und „Schritt für Schritt“ mit der Kennzeichnung ausgeführt oder nicht ausgeführt je Schritt.
+
 ## Aufbau eines Moduls
 
 Ordner `NN-kurzname/` mit `README.md`, der Übung `NN.1-….md`, gegebenenfalls Material und Skripten und einem Ordner `beispiele/` mit Ausgaben der Testumgebung. Das Hilfsskript [`testlabor-namespaces.sh`](testlabor-namespaces.sh) baut das Drei-VM-Labor ohne Hyper-V in Namespaces nach; es ist nicht Teil des Lehrplans. Das Material der Module 1, 2, 8 und 10 (Szenario, E-Mails, Bericht, Logauszug) ist frei erfunden und fehlte im Lehrplan.
