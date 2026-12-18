@@ -26,3 +26,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 12 | `aide --init/--check` mit eigener Konfiguration; `fail2ban-regex` | L (AIDE 0.18.6, fail2ban 1.0.2) | Jail in der VM starten und Sperre testen |
 | 13 | `pruefkatalog.sh`, `haertung_anwenden.sh`, Messung Lynis vorher/nachher | L | in der VM wiederholen |
 | 13 | Fehlersuche (fünf eingebaute Fehler) | – (Fachwissen) | in der VM durchspielen |
+
+**Nachtrag 18.12.2026:** Die Skripte der Module 1 bis 13 wurden im Cloud-Container erneut ausgeführt; die Ausgaben stimmen mit `beispiele/` überein bis auf Zahlen und Zeitstempel (Lynis-Index 64 statt 66 und 69 statt 70, 124 statt 49 aktualisierbare Pakete, Auditzähler, Protokollzeilen von `sudo`). Nicht ausgeführt: alles mit `systemctl` (Dienst neu laden, `disable`, `mask`, fail2ban-Dienst, Update-Zeitgeber), Hyper-V-Prüfpunkte, `ufw --dry-run`, Laden und Durchsetzen eines AppArmor-Profils, ein fail2ban-Jail, Debian 12. Die Aussage zu `NOEXEC` und die Bedeutung von „2 ignored“ bei `fail2ban-regex` bleiben ungeprüft.
